@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_akinator.css') }}">
+
+    <title>Akinator de numeros</title>
+</head>
+<body>
+    <h1 id="cima">Acerte o Número</h1>
+    <h1 id="nt">Você só tem 10 tentativas!</h1>
+    <div id="box2">
+        <div id="box3">
+        <h1 id="baixo">Pense em um número de 1 a 100</h1>
+        </div>
+        <form method="post">
+            <input type="number" name="chute">
+            <button>ADIVINHAR</button>
+            <p>{{mensagem}}</p>
+            <p>Tentativas: {{tentativas}}</p>
+        </form>
+        {%if mensagem == 'Parabéns você acertou o número secreto!!!' or tentativas == 10%}
+        <a href="/reiniciar"><button id="bdnv">Jogar de novo</button></a>
+        {% endif %}
+    </div>
+</body>
+</html>
